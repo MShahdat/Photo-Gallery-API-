@@ -2,7 +2,6 @@ import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 import ReactPaginate from 'react-paginate';
 
-
 const Gallery = () => {
 
     const [data, setData] = useState([]);
@@ -19,15 +18,14 @@ const Gallery = () => {
             console.log(response.data)
             setData(response.data);
             setLoading(false)
-            // console.log('lenght of data', data.length)
-            // console.log('no of card ', count)
         } catch (err) {
             console.error(err);
             setData([])
         }
     }
     useEffect(function () {
-        dataHandle()
+        dataHandle();
+        window.scrollTo(0, 0)
     }, [idx])
 
     const handleClick = (data) => {
